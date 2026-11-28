@@ -1,0 +1,49 @@
+<main class="feature-page">
+  <header>
+    <h2>Absensi</h2>
+    <p class="oc-muted">
+      Total {{ viewModel.total() }} · Hadir {{ viewModel.presentCount() }} · Cuti
+      {{ viewModel.leaveCount() }}
+    </p>
+  </header>
+
+  <app-attendance-form />
+
+  <div class="filters">
+    <label class="oc-field">
+      <span>Cari nama</span>
+      <input
+        class="oc-input"
+        type="search"
+        placeholder="Nama karyawan"
+        [value]="viewModel.query()"
+        (input)="viewModel.setQuery($any($event.target).value)"
+      />
+    </label>
+
+    <label class="oc-field">
+      <span>Status</span>
+      <select
+        class="oc-input"
+        [value]="viewModel.status()"
+        (change)="viewModel.setStatus($any($event.target).value)"
+      >
+        <option value="all">Semua</option>
+        <option value="present">present</option>
+        <option value="absent">absent</option>
+        <option value="leave">leave</option>
+      </select>
+    </label>
+  </div>
+
+  @if (viewModel.loading()) {
+    <p class="oc-muted">Memuat…</p>
+  } @else if (viewModel.error(); as error) {
+    <p role="alert">{{ error }}</p>
+  }
+
+  <app-attendance-list
+    [records]="viewModel.filteredRecords()"
+    (remove)="viewModel.remove($event.id)"
+  />
+</main>

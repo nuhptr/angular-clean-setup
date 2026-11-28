@@ -1,0 +1,142 @@
+<main class="mx-auto grid max-w-[92rem] gap-5 px-6 pb-10 pt-6">
+  <div class="flex flex-wrap items-start justify-between gap-6">
+    <div>
+      <p class="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
+        Overview
+        <span
+          class="inline-flex items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-xs font-medium text-green-400"
+        >
+          <span class="size-1.5 rounded-full bg-green-400"></span> Live
+        </span>
+      </p>
+      <h2 class="text-3xl font-semibold tracking-tight">Portfolio command</h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        Monitor wallet exposure, settlement flow, and recent crypto activity.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="relative w-72">
+        <svg
+          class="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          hlmInput
+          type="search"
+          placeholder="Search assets"
+          aria-label="Cari aset"
+          class="w-full pl-9"
+        />
+      </div>
+      <button
+        hlmBtn
+        variant="outline"
+        size="icon"
+        class="relative"
+        title="Notifikasi"
+        aria-label="Notifikasi"
+      >
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+          <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+        </svg>
+        <span
+          class="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-red-500 text-[10px] font-semibold text-white"
+          >1</span
+        >
+      </button>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div
+      hlmToggleGroup
+      class="rounded-lg border border-border bg-card p-1"
+      [value]="viewModel.period()"
+      (valueChange)="viewModel.setPeriod($any($event))"
+    >
+      @for (period of viewModel.periods; track period.value) {
+        <button hlmToggleGroupItem [value]="period.value">{{ period.label }}</button>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        class="inline-flex h-8 items-center gap-2 rounded-lg bg-white px-3 text-sm font-medium text-black transition-colors hover:bg-neutral-200"
+      >
+        Download
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+        </svg>
+      </button>
+      <div class="relative w-72">
+        <input
+          hlmInput
+          readonly
+          value="06/11/2024 - 06/22/2024"
+          aria-label="Rentang tanggal"
+          class="w-full pr-9"
+        />
+        <svg
+          class="absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true"
+        >
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M16 3v4M8 3v4M3 11h18" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  @if (viewModel.loading()) {
+    <p class="text-sm text-muted-foreground">Memuat data portofolio…</p>
+  }
+
+  <section
+    class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+    aria-label="Ringkasan portofolio"
+  >
+    @for (kpi of viewModel.kpis(); track kpi.id) {
+      <app-kpi-card [kpi]="kpi" />
+    }
+  </section>
+
+  <app-portfolio-activity [data]="viewModel.chartData()" [options]="viewModel.chartOptions" />
+
+  <div class="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+    <app-recent-activity [rows]="viewModel.activities()" />
+    <app-wallet-mix
+      [assets]="viewModel.assets()"
+      [total]="viewModel.totalBalance()"
+      [change]="viewModel.change()"
+    />
+  </div>
+</main>

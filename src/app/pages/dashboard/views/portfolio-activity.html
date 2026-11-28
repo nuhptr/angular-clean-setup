@@ -1,0 +1,18 @@
+<section class="rounded-xl border border-border bg-card p-5" aria-labelledby="activity-title">
+  <header class="mb-4 flex flex-wrap items-center justify-between gap-4">
+    <h2 id="activity-title" class="text-base font-semibold">Portfolio activity</h2>
+
+    <ul class="flex flex-wrap gap-5 text-sm text-muted-foreground" aria-label="Legenda grafik">
+      @for (label of legendLabels; track label; let i = $index) {
+        <li class="flex items-center gap-2">
+          <span class="size-2.5 rounded-full" [style.background]="legendColors[i]"></span>
+          {{ label }}
+        </li>
+      }
+    </ul>
+  </header>
+
+  <div class="h-80 w-full">
+    <canvas #chart class="h-full w-full"></canvas>
+  </div>
+</section>

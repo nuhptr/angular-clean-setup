@@ -1,0 +1,36 @@
+<form (ngSubmit)="submit()">
+  <h3>Tambah karyawan</h3>
+
+  <label for="employee-name">Nama</label>
+  <input
+    id="employee-name"
+    name="name"
+    required
+    [ngModel]="name()"
+    (ngModelChange)="name.set($event)"
+  />
+
+  <label for="employee-email">Email</label>
+  <input
+    id="employee-email"
+    name="email"
+    type="email"
+    required
+    [ngModel]="email()"
+    (ngModelChange)="email.set($event)"
+  />
+
+  <label for="employee-role">Role</label>
+  <select
+    id="employee-role"
+    name="role"
+    [ngModel]="role()"
+    (ngModelChange)="role.set($event)"
+  >
+    <option value="staff">staff</option>
+    <option value="manager">manager</option>
+    <option value="admin">admin</option>
+  </select>
+
+  <button type="submit">Simpan</button>
+</form>

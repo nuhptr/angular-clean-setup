@@ -1,13 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { EmployeeForm } from './pages/employee/employee-form/employee-form';
 
+/** Root View: hanya outlet. Shell ada di layout/, page awal ada di pages/. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, EmployeeForm],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('angular-clean-setup');
-}
+export class App {}

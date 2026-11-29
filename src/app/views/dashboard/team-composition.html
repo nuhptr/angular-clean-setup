@@ -1,0 +1,69 @@
+<section
+    class="flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-5"
+    aria-labelledby="team-composition-title">
+    <header class="flex items-center justify-between gap-4">
+        <h2 id="team-composition-title" class="text-base font-semibold">Komposisi tim</h2>
+        <button
+            pButton
+            [text]="true"
+            severity="secondary"
+            size="small"
+            class="grid size-7 place-items-center p-0"
+            aria-label="Opsi lainnya">
+            <svg
+                class="size-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true">
+                <circle cx="5" cy="12" r="1" />
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+            </svg>
+        </button>
+    </header>
+
+    <div class="flex items-center gap-3">
+        <strong class="text-2xl font-semibold tracking-tight">{{ totalEmployees() }}</strong>
+        <p-tag [value]="attendanceRate() + ' hadir'" severity="success" [rounded]="true" />
+    </div>
+
+    <div
+        class="flex h-2 gap-0.5 overflow-hidden rounded-full"
+        role="img"
+        aria-label="Komposisi karyawan per divisi">
+        @for (unit of units(); track unit.name) {
+            <span [style.width.%]="unit.share" [style.background]="unit.color"></span>
+        }
+    </div>
+
+    <ul class="grid gap-3">
+        @for (unit of units(); track unit.name) {
+            <li class="flex items-center justify-between gap-4 text-sm">
+                <span class="flex items-center gap-2 text-muted-foreground">
+                    <i class="size-2 rounded-full" [style.background]="unit.color"></i>
+                    {{ unit.name }} ({{ unit.share }}%)
+                </span>
+                <span>{{ unit.value }}</span>
+            </li>
+        }
+    </ul>
+
+    <button
+        pButton
+        [outlined]="true"
+        severity="secondary"
+        class="mt-auto inline-flex w-full items-center justify-center gap-2">
+        Lihat karyawan
+        <svg
+            class="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+    </button>
+</section>

@@ -1,0 +1,50 @@
+<section class="grid gap-2" aria-labelledby="employee-table-title">
+    <h3 class="text-base font-semibold" id="employee-table-title">Daftar karyawan</h3>
+
+    @if (employees().length === 0) {
+        <p class="page-muted">Tidak ada karyawan yang cocok.</p>
+    } @else {
+        <div class="data-table">
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th scope="col">Nama</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Role</th>
+                        <th scope="col">Bergabung</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (employee of employees(); track employee.id) {
+                        <tr>
+                            <td>{{ employee.name }}</td>
+                            <td>{{ employee.email }}</td>
+                            <td>
+                                {{ employee.role.toUpperCase() }} ·
+                                {{ employee.status.toUpperCase() }}
+                            </td>
+                            <td>{{ employee.joinedAt | date: "yyyy-MM-dd" }}</td>
+                            <td>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        class="btn-action"
+                                        type="button"
+                                        (click)="select.emit(employee)">
+                                        Cari
+                                    </button>
+                                    <button
+                                        class="btn-action"
+                                        type="button"
+                                        (click)="remove.emit(employee)">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

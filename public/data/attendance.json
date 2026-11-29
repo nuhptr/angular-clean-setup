@@ -1,0 +1,23 @@
+[
+    {
+        "id": "att-1",
+        "employee_name": "Rina Kartika",
+        "date": "2026-11-25",
+        "status": "present",
+        "note": ""
+    },
+    {
+        "id": "att-2",
+        "employee_name": "Bagas Pratama",
+        "date": "2026-11-25",
+        "status": "leave",
+        "note": "Cuti tahunan"
+    },
+    {
+        "id": "att-3",
+        "employee_name": "Sinta Dewi",
+        "date": "2026-11-26",
+        "status": "absent",
+        "note": "Sakit"
+    }
+]

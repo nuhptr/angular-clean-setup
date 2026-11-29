@@ -1,0 +1,44 @@
+<main class="page-shell">
+    <header class="grid gap-1">
+        <h2 class="text-xl font-semibold">Dokumen</h2>
+        <p class="page-muted">
+            Total {{ viewModel.total() }} · {{ viewModel.publishedCount() }} dipublikasikan
+        </p>
+    </header>
+
+    <app-document-form />
+
+    <div class="filter-bar">
+        <label class="form-field">
+            <span>Cari judul / pemilik</span>
+            <input
+                class="form-input"
+                type="search"
+                [placeholder]="placeholder"
+                [value]="viewModel.query()"
+                (input)="viewModel.setQuery($any($event.target).value)" />
+        </label>
+
+        <label class="form-field">
+            <span>Status</span>
+            <select
+                class="form-input"
+                [value]="viewModel.status()"
+                (change)="viewModel.setStatus($any($event.target).value)">
+                <option value="all">Semua</option>
+                <option value="draft">draft</option>
+                <option value="published">published</option>
+            </select>
+        </label>
+    </div>
+
+    @if (viewModel.loading()) {
+        <p class="page-muted">Memuat…</p>
+    } @else if (viewModel.error(); as error) {
+        <p role="alert">{{ error }}</p>
+    }
+
+    <app-document-list
+        [documents]="viewModel.filteredDocuments()"
+        (remove)="viewModel.remove($event.id)" />
+</main>

@@ -1,0 +1,128 @@
+<main class="mx-auto grid max-w-368 gap-5 px-6 py-6">
+    @if (viewModel.error(); as error) {
+        <p role="alert" class="rounded-lg bg-destructive/15 px-4 py-3 text-sm text-destructive">
+            {{ error }}
+        </p>
+    }
+
+    <div class="flex flex-wrap items-start justify-between gap-6">
+        <div>
+            <p class="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
+                Overview
+                <span
+                    class="inline-flex items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-xs font-medium text-green-400">
+                    <span class="size-1.5 rounded-full bg-green-400"></span>
+                    Live
+                </span>
+            </p>
+            <h2 class="text-3xl font-semibold tracking-tight">HR command center</h2>
+            <p class="mt-2 text-sm text-muted-foreground">
+                Pantau kehadiran, komposisi tim, dan aktivitas karyawan terbaru.
+            </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <div class="relative w-72">
+                <svg
+                    class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                    pInputText
+                    type="search"
+                    [placeholder]="texts.searchDashboard"
+                    aria-label="Cari karyawan"
+                    class="w-full pl-9" />
+            </div>
+            <button
+                pButton
+                [outlined]="true"
+                severity="secondary"
+                class="relative grid size-9 place-items-center p-0"
+                [title]="texts.notificationLabel"
+                [attr.aria-label]="texts.notificationLabel">
+                <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                    <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+                </svg>
+                <span
+                    class="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-red-500 text-[10px] font-semibold text-white">
+                    {{ texts.notificationCount }}
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <p-selectbutton
+            [options]="viewModel.periods"
+            optionLabel="label"
+            optionValue="value"
+            [allowEmpty]="false"
+            [ngModel]="viewModel.period()"
+            (ngModelChange)="viewModel.setPeriod($event)"
+            aria-label="Periode grafik" />
+
+        <div class="flex flex-wrap items-center gap-3">
+            <button
+                pButton
+                type="button"
+                severity="contrast"
+                size="small"
+                class="inline-flex items-center gap-2">
+                Download
+                <svg
+                    class="size-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+                    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                </svg>
+            </button>
+            <p-datepicker
+                [ngModel]="dateRange()"
+                (ngModelChange)="dateRange.set($event)"
+                selectionMode="range"
+                dateFormat="mm/dd/yy"
+                [readonlyInput]="true"
+                [placeholder]="texts.dateRange"
+                inputStyleClass="w-64 text-sm"
+                ariaLabel="Rentang tanggal" />
+        </div>
+    </div>
+
+    @if (viewModel.loading()) {
+        <p class="text-sm text-muted-foreground">Memuat data HR…</p>
+    }
+
+    <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan HR">
+        @for (kpi of viewModel.kpis(); track kpi.id) {
+            <app-kpi-card [kpi]="kpi" />
+        }
+    </section>
+
+    <app-attendance-chart [data]="viewModel.chartData()" [options]="viewModel.chartOptions" />
+
+    <div class="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+        <app-recent-activity [rows]="viewModel.activities()" />
+        <app-team-composition
+            [units]="viewModel.units()"
+            [totalEmployees]="viewModel.totalEmployees()"
+            [attendanceRate]="viewModel.attendanceRate()" />
+    </div>
+</main>

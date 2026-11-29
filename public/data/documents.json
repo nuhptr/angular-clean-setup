@@ -1,0 +1,26 @@
+[
+    {
+        "id": "doc-1",
+        "title": "Pedoman onboarding",
+        "category": "HR",
+        "owner": "Rina Kartika",
+        "status": "published",
+        "updated_at": "2026-11-10"
+    },
+    {
+        "id": "doc-2",
+        "title": "Kebijakan akses data",
+        "category": "Security",
+        "owner": "Sinta Dewi",
+        "status": "draft",
+        "updated_at": "2026-11-18"
+    },
+    {
+        "id": "doc-3",
+        "title": "SOP pengajuan cuti",
+        "category": "HR",
+        "owner": "Bagas Pratama",
+        "status": "published",
+        "updated_at": "2026-11-21"
+    }
+]

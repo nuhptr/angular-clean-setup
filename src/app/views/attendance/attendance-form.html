@@ -1,0 +1,44 @@
+<form class="grid gap-3 rounded-lg border border-border bg-card p-4" (ngSubmit)="submit()">
+    <h3 class="text-base font-semibold">Tambah absensi</h3>
+
+    <label class="text-sm font-medium" for="attendance-name">Nama karyawan</label>
+    <input
+        class="form-input"
+        id="attendance-name"
+        name="employeeName"
+        required
+        [ngModel]="employeeName()"
+        (ngModelChange)="employeeName.set($event)" />
+
+    <label class="text-sm font-medium" for="attendance-date">Tanggal</label>
+    <input
+        class="form-input"
+        id="attendance-date"
+        name="date"
+        type="date"
+        required
+        [ngModel]="date()"
+        (ngModelChange)="date.set($event)" />
+
+    <label class="text-sm font-medium" for="attendance-status">Status</label>
+    <select
+        class="form-input"
+        id="attendance-status"
+        name="status"
+        [ngModel]="status()"
+        (ngModelChange)="status.set($event)">
+        <option value="present">present</option>
+        <option value="absent">absent</option>
+        <option value="leave">leave</option>
+    </select>
+
+    <label class="text-sm font-medium" for="attendance-note">Catatan</label>
+    <input
+        class="form-input"
+        id="attendance-note"
+        name="note"
+        [ngModel]="note()"
+        (ngModelChange)="note.set($event)" />
+
+    <button class="btn-primary mt-1 justify-self-start" type="submit">Simpan</button>
+</form>

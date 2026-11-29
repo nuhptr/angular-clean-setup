@@ -1,0 +1,41 @@
+<section class="grid gap-2" aria-labelledby="document-list-title">
+    <h3 class="text-base font-semibold" id="document-list-title">Daftar dokumen</h3>
+
+    @if (documents().length === 0) {
+        <p class="page-muted">Tidak ada dokumen yang cocok.</p>
+    } @else {
+        <div class="data-table">
+            <table class="w-full">
+                <thead>
+                    <tr>
+                        <th scope="col">Judul</th>
+                        <th scope="col">Kategori</th>
+                        <th scope="col">Pemilik</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Diupdate</th>
+                        <th scope="col">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (document of documents(); track document.id) {
+                        <tr>
+                            <td>{{ document.title }}</td>
+                            <td>{{ document.category }}</td>
+                            <td>{{ document.owner }}</td>
+                            <td>{{ document.status.toUpperCase() }}</td>
+                            <td>{{ document.updatedAt | date: "yyyy-MM-dd" }}</td>
+                            <td>
+                                <button
+                                    class="btn-action"
+                                    type="button"
+                                    (click)="remove.emit(document)">
+                                    Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

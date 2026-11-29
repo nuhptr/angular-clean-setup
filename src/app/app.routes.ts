@@ -1,16 +1,10 @@
 import { Routes } from "@angular/router"
-
-import { AppLayout } from "./layout"
-import { InMemoryDashboardRepository } from "./pages/dashboard"
-import { DashboardViewModel, DASHBOARD_REPOSITORY } from "./pages/dashboard"
-import { NotFoundPage } from "./pages"
+import { AppLayout } from "@views/layout/app-layout"
+import { NotFoundPage } from "@views/not-found/not-found-page"
 
 /**
- * Satu layout global membungkus semua page.
- *
- * - `pages/` = page tingkat aplikasi (dashboard, not-found)
- * - `features/<name>/views/` = page milik feature
- * Keduanya adalah children dari AppLayout, jadi mendapat shell yang sama.
+ * Satu layout global membungkus semua halaman.
+ * Semua route domain dikelompokkan di `src/app/routes/` dan di-lazy-load.
  */
 export const routes: Routes = [
     {
@@ -20,29 +14,23 @@ export const routes: Routes = [
             { path: "", pathMatch: "full", redirectTo: "dashboard" },
             {
                 path: "dashboard",
-                providers: [
-                    { provide: DASHBOARD_REPOSITORY, useClass: InMemoryDashboardRepository },
-                    DashboardViewModel,
-                ],
-                loadComponent: () =>
-                    import("./pages/dashboard/dashboard-page").then((m) => m.DashboardPage),
+                loadChildren: () =>
+                    import("@routes/dashboard.routes").then((m) => m.DASHBOARD_ROUTES),
             },
             {
                 path: "employees",
                 loadChildren: () =>
-                    import("./features/employee/employee.routes").then((m) => m.EMPLOYEE_ROUTES),
+                    import("@routes/employees.routes").then((m) => m.EMPLOYEE_ROUTES),
             },
             {
                 path: "attendance",
                 loadChildren: () =>
-                    import("./features/attendance/attendance.routes").then(
-                        (m) => m.ATTENDANCE_ROUTES,
-                    ),
+                    import("@routes/attendance.routes").then((m) => m.ATTENDANCE_ROUTES),
             },
             {
                 path: "documents",
                 loadChildren: () =>
-                    import("./features/documents/document.routes").then((m) => m.DOCUMENT_ROUTES),
+                    import("@routes/documents.routes").then((m) => m.DOCUMENT_ROUTES),
             },
             { path: "**", component: NotFoundPage },
         ],

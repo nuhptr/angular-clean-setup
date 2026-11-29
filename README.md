@@ -75,7 +75,8 @@ kiri share 4200        # public HTTPS link on *.runkiri.cloud
 
 Reserve a stable name with `kiri share reserve <name>`, then use `kiri share 4200 <name>`.
 For a local HTTPS name, Kiri also answers `<name>.kiri.localhost`. Production can be deployed as
-any static host (`dist/angular-clean-setup/browser`) with SPA fallback.
+any static host (`dist/angular-clean-setup/browser`) with SPA fallback. Full steps:
+[`docs/setup-kiri.md`](docs/setup-kiri.md).
 
 ## Architecture
 

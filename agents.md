@@ -96,6 +96,8 @@ Tipe: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`,
   - `docs/<name>`, `chore/<name>` — dokumentasi/konfigurasi/maintenance
   - `release/<version>` — persiapan rilis opsional (mis. `release/v1.0.0`)
 - Selesaikan lewat PR `<branch>` → `main`. **Tunggu konfirmasi eksplisit** sebelum merge.
+- Jaga PR **≤ 100 file** agar CodeRabbit (free tier) tetap bisa review. Pisahkan PR besar;
+  `.coderabbit.yaml` sudah mengecualikan `src/app/ui/**` dan lockfile dari review.
 - Jangan hapus branch yang sudah di-merge (lokal maupun remote) kecuali diminta.
 - Tag milestone/hotfix di `main` dengan SemVer `vMAJOR.MINOR.PATCH`; publish GitHub
   Release hanya jika diminta.

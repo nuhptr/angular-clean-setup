@@ -1,0 +1,15 @@
+language: id
+
+reviews:
+  profile: chill
+  auto_review:
+    enabled: true
+    drafts: false
+  # Komponen helm Spartan disalin CLI dan lockfile bukan hasil tulisan manual —
+  # tidak perlu dib review. Ini juga mengurangi jumlah file yang ikut direview.
+  path_filters:
+    - "!src/app/ui/**"
+    - "!**/package-lock.json"
+    - "!**/bun.lock"
+    - "!dist/**"
+    - "!.angular/**"

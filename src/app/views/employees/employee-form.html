@@ -1,0 +1,36 @@
+<form class="grid gap-3 rounded-lg border border-border bg-card p-4" (ngSubmit)="submit()">
+    <h3 class="text-base font-semibold">Tambah karyawan</h3>
+
+    <label class="text-sm font-medium" for="employee-name">Nama</label>
+    <input
+        class="form-input"
+        id="employee-name"
+        name="name"
+        required
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)" />
+
+    <label class="text-sm font-medium" for="employee-email">Email</label>
+    <input
+        class="form-input"
+        id="employee-email"
+        name="email"
+        type="email"
+        required
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)" />
+
+    <label class="text-sm font-medium" for="employee-role">Role</label>
+    <select
+        class="form-input"
+        id="employee-role"
+        name="role"
+        [ngModel]="role()"
+        (ngModelChange)="role.set($event)">
+        <option value="staff">staff</option>
+        <option value="manager">manager</option>
+        <option value="admin">admin</option>
+    </select>
+
+    <button class="btn-primary mt-1 justify-self-start" type="submit">Simpan</button>
+</form>

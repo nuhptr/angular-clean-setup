@@ -1,0 +1,42 @@
+<form class="grid gap-3 rounded-lg border border-border bg-card p-4" (ngSubmit)="submit()">
+    <h3 class="text-base font-semibold">Tambah dokumen</h3>
+
+    <label class="text-sm font-medium" for="document-title">Judul</label>
+    <input
+        class="form-input"
+        id="document-title"
+        name="title"
+        required
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)" />
+
+    <label class="text-sm font-medium" for="document-category">Kategori</label>
+    <input
+        class="form-input"
+        id="document-category"
+        name="category"
+        [ngModel]="category()"
+        (ngModelChange)="category.set($event)" />
+
+    <label class="text-sm font-medium" for="document-owner">Pemilik</label>
+    <input
+        class="form-input"
+        id="document-owner"
+        name="owner"
+        required
+        [ngModel]="owner()"
+        (ngModelChange)="owner.set($event)" />
+
+    <label class="text-sm font-medium" for="document-status">Status</label>
+    <select
+        class="form-input"
+        id="document-status"
+        name="status"
+        [ngModel]="status()"
+        (ngModelChange)="status.set($event)">
+        <option value="draft">draft</option>
+        <option value="published">published</option>
+    </select>
+
+    <button class="btn-primary mt-1 justify-self-start" type="submit">Simpan</button>
+</form>

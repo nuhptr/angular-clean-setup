@@ -1,0 +1,294 @@
+{
+    "kpis": [
+        {
+            "id": "employees",
+            "label": "Total karyawan",
+            "value": "128",
+            "icon": "groups",
+            "badge": "+12.4%",
+            "tone": "positive"
+        },
+        {
+            "id": "present",
+            "label": "Hadir hari ini",
+            "value": "104",
+            "icon": "check",
+            "badge": "81%",
+            "tone": "positive"
+        },
+        {
+            "id": "leave",
+            "label": "Cuti & izin",
+            "value": "12",
+            "icon": "calendar",
+            "badge": "9%",
+            "tone": "warning"
+        },
+        {
+            "id": "documents",
+            "label": "Dokumen aktif",
+            "value": "36",
+            "icon": "description",
+            "badge": "+4",
+            "tone": "live"
+        }
+    ],
+    "activities": [
+        {
+            "id": "#1254",
+            "name": "Amy Elsner",
+            "initials": "AE",
+            "division": "Engineering",
+            "date": "Nov 25",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1255",
+            "name": "Anna Fali",
+            "initials": "AF",
+            "division": "HR",
+            "date": "Nov 24",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1256",
+            "name": "Stephen Shaw",
+            "initials": "SS",
+            "division": "Finance",
+            "date": "Nov 21",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1257",
+            "name": "Asiya Javayant",
+            "initials": "AJ",
+            "division": "Engineering",
+            "date": "Nov 18",
+            "status": "Cuti"
+        },
+        {
+            "id": "#1258",
+            "name": "Bernardo Dominic",
+            "initials": "BD",
+            "division": "HR",
+            "date": "Nov 14",
+            "status": "Absen"
+        },
+        {
+            "id": "#1259",
+            "name": "Chloe Stokes",
+            "initials": "CS",
+            "division": "Finance",
+            "date": "Nov 25",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1260",
+            "name": "Dakota Torres",
+            "initials": "DT",
+            "division": "Engineering",
+            "date": "Nov 24",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1261",
+            "name": "Elwin Sharvill",
+            "initials": "ES",
+            "division": "HR",
+            "date": "Nov 21",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1262",
+            "name": "Fiona Garcia",
+            "initials": "FG",
+            "division": "Finance",
+            "date": "Nov 18",
+            "status": "Cuti"
+        },
+        {
+            "id": "#1263",
+            "name": "Giovanni Ricci",
+            "initials": "GR",
+            "division": "Engineering",
+            "date": "Nov 14",
+            "status": "Absen"
+        },
+        {
+            "id": "#1264",
+            "name": "Hannah Brooks",
+            "initials": "HB",
+            "division": "HR",
+            "date": "Nov 25",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1265",
+            "name": "Ivan Magalhaes",
+            "initials": "IM",
+            "division": "Finance",
+            "date": "Nov 24",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1266",
+            "name": "Jenna White",
+            "initials": "JW",
+            "division": "Engineering",
+            "date": "Nov 21",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1267",
+            "name": "Kai Larsen",
+            "initials": "KL",
+            "division": "HR",
+            "date": "Nov 18",
+            "status": "Cuti"
+        },
+        {
+            "id": "#1268",
+            "name": "Lina Park",
+            "initials": "LP",
+            "division": "Finance",
+            "date": "Nov 14",
+            "status": "Absen"
+        },
+        {
+            "id": "#1269",
+            "name": "Maya Singh",
+            "initials": "MS",
+            "division": "Engineering",
+            "date": "Nov 25",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1270",
+            "name": "Noah Ahmed",
+            "initials": "NA",
+            "division": "HR",
+            "date": "Nov 24",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1271",
+            "name": "Olivia Chen",
+            "initials": "OC",
+            "division": "Finance",
+            "date": "Nov 21",
+            "status": "Hadir"
+        },
+        {
+            "id": "#1272",
+            "name": "Rina Kartika",
+            "initials": "RK",
+            "division": "Engineering",
+            "date": "Nov 18",
+            "status": "Cuti"
+        },
+        {
+            "id": "#1273",
+            "name": "Bagas Pratama",
+            "initials": "BP",
+            "division": "HR",
+            "date": "Nov 14",
+            "status": "Absen"
+        }
+    ],
+    "units": [
+        {
+            "name": "Engineering",
+            "share": 48,
+            "value": "62 karyawan",
+            "color": "#6b6b73"
+        },
+        {
+            "name": "HR",
+            "share": 22,
+            "value": "28 karyawan",
+            "color": "#4ade80"
+        },
+        {
+            "name": "Finance",
+            "share": 30,
+            "value": "38 karyawan",
+            "color": "#2dd4bf"
+        }
+    ],
+    "attendance": [
+        {
+            "label": "Jan",
+            "hadir": 7544,
+            "cuti": 1104,
+            "absen": 552
+        },
+        {
+            "label": "Feb",
+            "hadir": 8528,
+            "cuti": 1248,
+            "absen": 624
+        },
+        {
+            "label": "Mar",
+            "hadir": 8036,
+            "cuti": 1176,
+            "absen": 588
+        },
+        {
+            "label": "Apr",
+            "hadir": 8364,
+            "cuti": 1224,
+            "absen": 612
+        },
+        {
+            "label": "May",
+            "hadir": 9020,
+            "cuti": 1320,
+            "absen": 660
+        },
+        {
+            "label": "Jun",
+            "hadir": 8118,
+            "cuti": 1188,
+            "absen": 594
+        },
+        {
+            "label": "Jul",
+            "hadir": 9512,
+            "cuti": 1392,
+            "absen": 696
+        },
+        {
+            "label": "Aug",
+            "hadir": 10004,
+            "cuti": 1464,
+            "absen": 732
+        },
+        {
+            "label": "Sep",
+            "hadir": 9348,
+            "cuti": 1368,
+            "absen": 684
+        },
+        {
+            "label": "Oct",
+            "hadir": 8692,
+            "cuti": 1272,
+            "absen": 636
+        },
+        {
+            "label": "Nov",
+            "hadir": 9676,
+            "cuti": 1416,
+            "absen": 708
+        },
+        {
+            "label": "Dec",
+            "hadir": 7954,
+            "cuti": 1164,
+            "absen": 582
+        }
+    ],
+    "totalEmployees": "128",
+    "attendanceRate": "92%"
+}

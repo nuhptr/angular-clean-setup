@@ -1,0 +1,13 @@
+<div class="min-h-dvh bg-background pl-17">
+    <app-nav class="fixed inset-y-0 left-0 z-40 w-17" [links]="links" />
+
+    <div class="grid min-h-dvh min-w-0 grid-rows-[auto_1fr_auto]">
+        <app-header [title]="appName" />
+
+        <main class="min-w-0">
+            <router-outlet />
+        </main>
+
+        <app-footer [footerTitle]="appFooterTitle" />
+    </div>
+</div>

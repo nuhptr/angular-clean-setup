@@ -1,0 +1,26 @@
+[
+    {
+        "id": "emp-1",
+        "full_name": "Rina Kartika",
+        "email": "rina@example.com",
+        "role": "manager",
+        "is_active": true,
+        "joined_at": "2024-01-15"
+    },
+    {
+        "id": "emp-2",
+        "full_name": "Bagas Pratama",
+        "email": "bagas@example.com",
+        "role": "staff",
+        "is_active": true,
+        "joined_at": "2024-03-02"
+    },
+    {
+        "id": "emp-3",
+        "full_name": "Sinta Dewi",
+        "email": "sinta@example.com",
+        "role": "admin",
+        "is_active": false,
+        "joined_at": "2023-11-20"
+    }
+]

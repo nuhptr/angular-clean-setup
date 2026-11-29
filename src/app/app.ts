@@ -7,6 +7,6 @@ import { RouterOutlet } from "@angular/router"
     imports: [RouterOutlet],
     templateUrl: "./app.html",
     changeDetection: ChangeDetectionStrategy.Eager,
-    styleUrl: "./app.css",
+    host: { class: "block" },
 })
 export class App {}

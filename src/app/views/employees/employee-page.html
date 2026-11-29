@@ -1,0 +1,51 @@
+<main class="page-shell">
+    <header class="grid gap-1">
+        <h2 class="text-xl font-semibold">Karyawan</h2>
+        <p class="page-muted">Total {{ viewModel.total() }} karyawan</p>
+    </header>
+
+    <app-employee-form />
+
+    <label class="form-field">
+        <span>Cari karyawan</span>
+        <input
+            class="form-input"
+            type="search"
+            [placeholder]="placeholder"
+            [value]="viewModel.query()"
+            (input)="viewModel.setQuery($any($event.target).value)" />
+    </label>
+
+    @if (viewModel.loading()) {
+        <p class="page-muted">Memuat…</p>
+    } @else if (viewModel.error(); as error) {
+        <p role="alert">{{ error }}</p>
+    }
+
+    <app-employee-table
+        [employees]="viewModel.employees()"
+        (select)="onSelect($event)"
+        (remove)="viewModel.remove($event.id)" />
+
+    @if (viewModel.totalPages() > 1) {
+        <nav class="flex items-center justify-end gap-3" aria-label="Paginasi karyawan">
+            <button
+                class="btn-action"
+                type="button"
+                [disabled]="viewModel.page() === 1"
+                (click)="viewModel.setPage(viewModel.page() - 1)">
+                Sebelumnya
+            </button>
+            <span class="page-muted">
+                Halaman {{ viewModel.page() }} dari {{ viewModel.totalPages() }}
+            </span>
+            <button
+                class="btn-action"
+                type="button"
+                [disabled]="viewModel.page() === viewModel.totalPages()"
+                (click)="viewModel.setPage(viewModel.page() + 1)">
+                Berikutnya
+            </button>
+        </nav>
+    }
+</main>

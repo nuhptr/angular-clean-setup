@@ -1,0 +1,58 @@
+/*
+ * Utilitas bersama lintas halaman — satu definisi agar template tidak duplikat class.
+ */
+@utility page-shell {
+    @apply mx-auto grid w-full max-w-4xl gap-5 px-4 py-6;
+}
+
+@utility filter-bar {
+    @apply flex flex-wrap gap-4;
+}
+
+@utility form-field {
+    @apply grid min-w-48 gap-1.5 text-sm;
+}
+
+@utility form-input {
+    @apply w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50;
+}
+
+@utility page-muted {
+    @apply text-sm text-muted-foreground;
+}
+
+@utility data-table {
+    @apply w-full border-collapse overflow-hidden rounded-lg border border-border bg-card text-sm;
+}
+
+@utility btn-action {
+    @apply cursor-pointer rounded-md border border-border bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-secondary/80 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@utility btn-primary {
+    @apply cursor-pointer rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+@layer components {
+    select.form-input {
+        appearance: none;
+        padding-right: 2.25rem;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1rem 1rem;
+    }
+
+    .data-table th,
+    .data-table td {
+        @apply border-b border-border px-4 py-3 text-left align-middle;
+    }
+
+    .data-table th {
+        @apply text-xs font-medium text-muted-foreground;
+    }
+
+    .data-table tr:last-child td {
+        @apply border-b-0;
+    }
+}

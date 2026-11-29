@@ -10,46 +10,49 @@ di knowledge project.
 - `npm run start` — dev server di `http://localhost:4200/`.
 - `npm run build` — production build; gate tipe utama.
 - `npm test -- --watch=false` — Vitest, sekali jalan.
-- UI: Angular 22 + **Spartan NG** (`@spartan-ng/brain` + komponen helm disalin ke
-  `src/app/ui/`) dengan **Tailwind v4 full utility classes**. Tidak ada CSS komponen
-  khusus untuk dashboard.
-- Tema: preset `@spartan-ng/brain/hlm-tailwind-preset.css` + token `:root.dark` di
-  `styles.css`, kelas `dark` di `<html>`. Alias `@spartan-ng/helm/*` → `./src/app/ui/*`.
+- UI: Angular 22 + **PrimeNG v21** (`primeng` + `@primeuix/themes` preset Aura) dengan
+  **Tailwind v4** (`tailwindcss-primeui`). CSS diorganisir di `src/styles/` (`tokens.css`,
+  `base.css`, `shared.css`, dan `features/*.css` per domain) dengan `src/styles.css`
+  sebagai entry point.
+- Tema: `providePrimeNG({ theme: { preset: Aura, options: { darkModeSelector: '.dark', cssLayer: { name: 'primeng', order: 'theme, base, primeng, components, utilities' } } } })`
+  di `app.config.ts`, token `:root` / `:root.dark` di `src/styles/tokens.css`, kelas `dark` di `<html>`.
 - Chart.js tetap dipakai untuk grafik (canvas + `afterRenderEffect`).
-- Komponen helm dibuat lewat `ng g @spartan-ng/cli:ui <nama>`; jangan modifikasi
-  `node_modules/@spartan-ng/brain`, edit salinan helm di `src/app/ui/`.
+- Import komponen PrimeNG secara standalone per-modul (`primeng/button`, `primeng/table`,
+  `primeng/datepicker`, `primeng/tag`, dll.) hanya di layer `views/` dan `layout/`.
+- Env: memakai mekanisme bawaan Angular (`src/environments/environment.ts` &
+  `environment.development.ts` via `fileReplacements` di `angular.json`), lalu otomatis
+  tersedia melalui `API_BASE_URL` (`providedIn: 'root'`) di `src/app/core/config/env.ts`.
 - Sebelum selesai: build **dan** test harus hijau.
 
-## Arsitektur (MVVM + SOLID)
+## Arsitektur (MVVM Layer-First + SOLID)
 
-Baca `docs/ARCHITECTURE.md` untuk detail lengkap. Ringkasannya:
+Baca `docs/architecture.md` untuk detail lengkap. Ringkasannya:
 
 ```text
 src/app/
-├── app.ts / app.html / app.css   ROOT — router-outlet saja
-├── app.config.ts                 composition root (router + HTTP + interceptor)
-├── app.routes.ts                 AppLayout sebagai parent, page + feature sebagai children
-├── layout/                       shell global (header, nav, footer, outlet)
-├── pages/                        page tingkat aplikasi (dashboard, not-found)
-├── features/<feature>/
-│   ├── models/                   entity + kontrak repository
-│   ├── data/                     DTO, mapper, implementasi repository
-│   ├── viewmodels/               signal state + use case
-│   ├── views/                    page + form + list milik feature
-│   ├── <feature>.routes.ts       provider lokal + lazy component
-│   └── index.ts                  public API feature
-├── core/                         singleton lintas app (constants, guards, interceptors, types)
-└── shared/                       UI dumb reusable, satu file satu tanggung jawab
+├── app.ts / app.html             ROOT — router-outlet saja
+├── app.config.ts                 composition root (router + HTTP + interceptor + providePrimeNG)
+├── app.routes.ts                 AppLayout sebagai parent, semua route domain lazy-loaded
+├── routes/                       wiring DI + lazy route per domain (*.routes.ts)
+├── models/<domain>/              entity + kontrak repository + InjectionToken
+├── data/<domain>/                DTO, mapper, implementasi HTTP repository
+├── viewmodels/                   signal state + computed + use case (*.viewmodel.ts)
+├── views/                        page container + presentasional + layout/ + not-found/
+├── core/                         singleton lintas app (config/env, constants, errors, interceptors, types)
+└── shared/                       utilitas UI dumb reusable (pipes)
 ```
+
+Path alias (`tsconfig.json`, tanpa `baseUrl`): `@core/*`, `@data/*`, `@env/*`, `@models/*`,
+`@routes/*`, `@shared/*`, `@viewmodels/*`, `@views/*`. Tidak memakai barrel `index.ts`.
 
 Aturan keras:
 
 - `app.ts` dilarang import fitur/layout — root hanya `RouterOutlet`.
-- `domain`/`models` tidak pernah import `data`, `viewmodels`, atau `views`.
-- ViewModel bergantung pada abstraction (`InjectionToken`), bukan class konkret.
-- Ganti implementasi repository cukup di `providers` route (OCP), tanpa `if/else`.
-- Cross-feature hanya lewat `index.ts`, bukan import file internal.
-- Satu file, satu alasan berubah (SRP). View presentational hanya `input()`/`output()`.
+- `models/` tidak pernah import `data/`, `viewmodels/`, atau `views/`.
+- `viewmodels/` bergantung pada abstraksi (`InjectionToken` di `models/`), bukan class konkret di `data/`.
+- Ganti implementasi repository cukup di `providers` file `routes/*.routes.ts` (OCP), tanpa `if/else`.
+- Import komponen PrimeNG hanya di layer `views/`.
+- Satu file, satu alasan berubah (SRP). View presentasional hanya `input()`/`output()`.
 
 ## Penamaan & struktur folder
 

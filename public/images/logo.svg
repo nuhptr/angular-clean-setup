@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Angular Clean Setup">
+  <rect width="64" height="64" rx="14" fill="#0b0b0d" />
+  <path d="M32 11 13 51h9l4-9h12l4 9h9L32 11Zm0 14 4 11h-8l4-11Z" fill="#fafafa" />
+  <circle cx="50" cy="15" r="4" fill="#ff7042" />
+</svg>

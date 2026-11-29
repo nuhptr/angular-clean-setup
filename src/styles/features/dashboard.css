@@ -1,0 +1,14 @@
+/* Style khusus domain Dashboard — terpisah agar mudah di-track. */
+@layer components {
+    .dashboard-activity-table .p-datatable-thead > tr > th {
+        @apply border-b border-border bg-transparent px-4 py-3.5 text-xs font-medium text-muted-foreground;
+    }
+
+    .dashboard-activity-table .p-datatable-tbody > tr > td {
+        @apply border-b border-border/60 bg-transparent px-4 py-4 align-middle text-sm;
+    }
+
+    .dashboard-activity-table .p-datatable-tbody > tr:last-child > td {
+        @apply border-b-0;
+    }
+}

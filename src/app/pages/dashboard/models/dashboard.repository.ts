@@ -1,12 +1,10 @@
-import { InjectionToken } from '@angular/core';
-import { Observable } from 'rxjs';
+import { InjectionToken } from "@angular/core"
+import { Observable } from "rxjs"
 
-import { DashboardSnapshot } from './dashboard.entity';
+import { DashboardSnapshot } from "./dashboard.entity"
 
 export interface DashboardRepository {
-  getSnapshot(): Observable<DashboardSnapshot>;
+    getSnapshot(): Observable<DashboardSnapshot>
 }
 
-export const DASHBOARD_REPOSITORY = new InjectionToken<DashboardRepository>(
-  'DASHBOARD_REPOSITORY',
-);
+export const DASHBOARD_REPOSITORY = new InjectionToken<DashboardRepository>("DASHBOARD_REPOSITORY")

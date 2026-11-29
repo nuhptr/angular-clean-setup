@@ -1,15 +1,15 @@
-import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { DatePipe } from "@angular/common"
+import { ChangeDetectionStrategy, Component, input, output } from "@angular/core"
 
-import { DocumentRecord } from '../models/document.entity';
+import { DocumentRecord } from "../models/document.entity"
 
 @Component({
-  selector: 'app-document-list',
-  imports: [DatePipe],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  templateUrl: './document-list.html',
+    selector: "app-document-list",
+    imports: [DatePipe],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    templateUrl: "./document-list.html",
 })
 export class DocumentList {
-  readonly documents = input<readonly DocumentRecord[]>([]);
-  readonly remove = output<DocumentRecord>();
+    readonly documents = input<readonly DocumentRecord[]>([])
+    readonly remove = output<DocumentRecord>()
 }

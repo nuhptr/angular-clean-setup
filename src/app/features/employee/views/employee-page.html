@@ -1,31 +1,29 @@
 <main class="feature-page">
-  <header>
-    <h2>Karyawan</h2>
-    <p class="oc-muted">Total {{ viewModel.total() }} · {{ viewModel.activeCount() }} aktif</p>
-  </header>
+    <header>
+        <h2>Karyawan</h2>
+        <p class="oc-muted">Total {{ viewModel.total() }} · {{ viewModel.activeCount() }} aktif</p>
+    </header>
 
-  <app-employee-form />
+    <app-employee-form />
 
-  <label class="oc-field">
-    <span>Cari karyawan</span>
-    <input
-      class="oc-input"
-      type="search"
-      placeholder="Nama atau email"
-      [value]="viewModel.query()"
-      (input)="viewModel.setQuery($any($event.target).value)"
-    />
-  </label>
+    <label class="oc-field">
+        <span>Cari karyawan</span>
+        <input
+            class="oc-input"
+            type="search"
+            placeholder="Nama atau email"
+            [value]="viewModel.query()"
+            (input)="viewModel.setQuery($any($event.target).value)" />
+    </label>
 
-  @if (viewModel.loading()) {
-    <p class="oc-muted">Memuat…</p>
-  } @else if (viewModel.error(); as error) {
-    <p role="alert">{{ error }}</p>
-  }
+    @if (viewModel.loading()) {
+        <p class="oc-muted">Memuat…</p>
+    } @else if (viewModel.error(); as error) {
+        <p role="alert">{{ error }}</p>
+    }
 
-  <app-employee-table
-    [employees]="viewModel.filteredEmployees()"
-    (select)="onSelect($event)"
-    (remove)="viewModel.remove($event.id)"
-  />
+    <app-employee-table
+        [employees]="viewModel.filteredEmployees()"
+        (select)="onSelect($event)"
+        (remove)="viewModel.remove($event.id)" />
 </main>

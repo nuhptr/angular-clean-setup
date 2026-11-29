@@ -1,47 +1,44 @@
 <main class="feature-page">
-  <header>
-    <h2>Dokumen</h2>
-    <p class="oc-muted">
-      Total {{ viewModel.total() }} · {{ viewModel.publishedCount() }} dipublikasikan
-    </p>
-  </header>
+    <header>
+        <h2>Dokumen</h2>
+        <p class="oc-muted">
+            Total {{ viewModel.total() }} · {{ viewModel.publishedCount() }} dipublikasikan
+        </p>
+    </header>
 
-  <app-document-form />
+    <app-document-form />
 
-  <div class="filters">
-    <label class="oc-field">
-      <span>Cari judul / pemilik</span>
-      <input
-        class="oc-input"
-        type="search"
-        placeholder="Judul atau pemilik"
-        [value]="viewModel.query()"
-        (input)="viewModel.setQuery($any($event.target).value)"
-      />
-    </label>
+    <div class="filters">
+        <label class="oc-field">
+            <span>Cari judul / pemilik</span>
+            <input
+                class="oc-input"
+                type="search"
+                placeholder="Judul atau pemilik"
+                [value]="viewModel.query()"
+                (input)="viewModel.setQuery($any($event.target).value)" />
+        </label>
 
-    <label class="oc-field">
-      <span>Status</span>
-      <select
-        class="oc-input"
-        [value]="viewModel.status()"
-        (change)="viewModel.setStatus($any($event.target).value)"
-      >
-        <option value="all">Semua</option>
-        <option value="draft">draft</option>
-        <option value="published">published</option>
-      </select>
-    </label>
-  </div>
+        <label class="oc-field">
+            <span>Status</span>
+            <select
+                class="oc-input"
+                [value]="viewModel.status()"
+                (change)="viewModel.setStatus($any($event.target).value)">
+                <option value="all">Semua</option>
+                <option value="draft">draft</option>
+                <option value="published">published</option>
+            </select>
+        </label>
+    </div>
 
-  @if (viewModel.loading()) {
-    <p class="oc-muted">Memuat…</p>
-  } @else if (viewModel.error(); as error) {
-    <p role="alert">{{ error }}</p>
-  }
+    @if (viewModel.loading()) {
+        <p class="oc-muted">Memuat…</p>
+    } @else if (viewModel.error(); as error) {
+        <p role="alert">{{ error }}</p>
+    }
 
-  <app-document-list
-    [documents]="viewModel.filteredDocuments()"
-    (remove)="viewModel.remove($event.id)"
-  />
+    <app-document-list
+        [documents]="viewModel.filteredDocuments()"
+        (remove)="viewModel.remove($event.id)" />
 </main>

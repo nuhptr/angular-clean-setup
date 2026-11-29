@@ -1,5 +1,5 @@
-import { brnClasses, type BrnClassesOptions } from '@spartan-ng/brain/core';
-import { type ClassValue, cn } from 'cn';
+import { brnClasses, type BrnClassesOptions } from "@spartan-ng/brain/core"
+import { type ClassValue, cn } from "cn"
 
 /**
  * Merges class values and resolves Tailwind CSS conflicts.
@@ -15,7 +15,7 @@ import { type ClassValue, cn } from 'cn';
  * });
  * ```
  */
-export const hlm = cn;
+export const hlm = cn
 
 /**
  * This function dynamically adds and removes classes for a given element without requiring
@@ -23,8 +23,8 @@ export const hlm = cn;
  * The classes are merged with `hlm`.
  */
 export function classes(
-  computed: () => ClassValue[] | string,
-  options: Omit<BrnClassesOptions, 'merge'> = {},
+    computed: () => ClassValue[] | string,
+    options: Omit<BrnClassesOptions, "merge"> = {},
 ) {
-  brnClasses(computed, { ...options, merge: hlm });
+    brnClasses(computed, { ...options, merge: hlm })
 }

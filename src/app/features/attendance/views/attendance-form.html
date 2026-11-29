@@ -1,44 +1,36 @@
 <form (ngSubmit)="submit()">
-  <h3>Tambah absensi</h3>
+    <h3>Tambah absensi</h3>
 
-  <label for="attendance-name">Nama karyawan</label>
-  <input
-    id="attendance-name"
-    name="employeeName"
-    required
-    [ngModel]="employeeName()"
-    (ngModelChange)="employeeName.set($event)"
-  />
+    <label for="attendance-name">Nama karyawan</label>
+    <input
+        id="attendance-name"
+        name="employeeName"
+        required
+        [ngModel]="employeeName()"
+        (ngModelChange)="employeeName.set($event)" />
 
-  <label for="attendance-date">Tanggal</label>
-  <input
-    id="attendance-date"
-    name="date"
-    type="date"
-    required
-    [ngModel]="date()"
-    (ngModelChange)="date.set($event)"
-  />
+    <label for="attendance-date">Tanggal</label>
+    <input
+        id="attendance-date"
+        name="date"
+        type="date"
+        required
+        [ngModel]="date()"
+        (ngModelChange)="date.set($event)" />
 
-  <label for="attendance-status">Status</label>
-  <select
-    id="attendance-status"
-    name="status"
-    [ngModel]="status()"
-    (ngModelChange)="status.set($event)"
-  >
-    <option value="present">present</option>
-    <option value="absent">absent</option>
-    <option value="leave">leave</option>
-  </select>
+    <label for="attendance-status">Status</label>
+    <select
+        id="attendance-status"
+        name="status"
+        [ngModel]="status()"
+        (ngModelChange)="status.set($event)">
+        <option value="present">present</option>
+        <option value="absent">absent</option>
+        <option value="leave">leave</option>
+    </select>
 
-  <label for="attendance-note">Catatan</label>
-  <input
-    id="attendance-note"
-    name="note"
-    [ngModel]="note()"
-    (ngModelChange)="note.set($event)"
-  />
+    <label for="attendance-note">Catatan</label>
+    <input id="attendance-note" name="note" [ngModel]="note()" (ngModelChange)="note.set($event)" />
 
-  <button type="submit">Simpan</button>
+    <button type="submit">Simpan</button>
 </form>

@@ -35,11 +35,7 @@ export class PortfolioActivity implements OnDestroy {
   private chart?: Chart;
 
   protected readonly legendColors = ['#6b6b73', '#a1a1a8', '#e5e5e7'];
-  protected readonly legendLabels = [
-    'Personal Wallet',
-    'Corporate Wallet',
-    'Investment Wallet',
-  ];
+  protected readonly legendLabels = ['Personal Wallet', 'Corporate Wallet', 'Investment Wallet'];
 
   constructor() {
     // Chart.js butuh DOM; afterRenderEffect menjamin canvas sudah tersedia.

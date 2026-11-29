@@ -26,6 +26,7 @@ Kondisi sekarang: Angular 22, refactor menyeluruh selesai, `layout/` + `pages/` 
 ├── agents.md                  Aturan kerja & konvensi
 ├── angular.json               Budget build + styles entry point
 ├── components.json            Konfigurasi Spartan CLI
+├── .coderabbit.yaml           Review config (path filter, ≤100 file/PR)
 ├── tsconfig.json              Alias @spartan-ng/helm/* -> ./src/app/ui/*
 ├── docs/ARCHITECTURE.md       Dokumen ini
 └── src/
@@ -141,7 +142,11 @@ views (Spartan + Tailwind)  ->  viewmodels  ->  models (abstraksi)
 
 ## UI library & theming
 
-- `app.config.ts` memasang `provideSpartanHlm()` satu kali (konfigurasi CDK overlay).
+- `app.config.ts` memasang `provideSpartanHlm()` satu kali (konfigurasi CDK overlay) dan
+  `provideHlmDateRangePickerConfig<Date>(...)` untuk format `MM/dd/yyyy` via Luxon.
+- Komponen yang dipakai: `hlmBtn`, `hlmBadge`, `hlmInput`, `hlmToggleGroup`, `hlmTable`,
+  `hlmAvatar`, `hlmCard`, `hlmDateRangePicker` + `hlmDateRangeInput`. Grafik tetap
+  `canvas` + Chart.js.
 - `@spartan-ng/brain` adalah dependency npm untuk perilaku aksesibel; komponen **helm**
   (styles Tailwind) disalin ke `src/app/ui/` dan menjadi milik project — bebas diedit.
 - Tambah komponen baru: `ng g @spartan-ng/cli:ui <nama>` (lihat `components.json`).
@@ -205,5 +210,5 @@ npm test -- --watch=false
 ```
 
 Keduanya harus hijau sebelum pekerjaan dianggap selesai. `npm run build` juga memeriksa
-budget bundle (sekarang ~694 KB initial). Lihat `agents.md` untuk konvensi commit, branch,
+budget bundle (sekarang ~1.01 MB initial setelah date-picker). Lihat `agents.md` untuk konvensi commit, branch,
 dan review.

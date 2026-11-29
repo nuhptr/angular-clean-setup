@@ -1,42 +1,38 @@
 <form (ngSubmit)="submit()">
-  <h3>Tambah dokumen</h3>
+    <h3>Tambah dokumen</h3>
 
-  <label for="document-title">Judul</label>
-  <input
-    id="document-title"
-    name="title"
-    required
-    [ngModel]="title()"
-    (ngModelChange)="title.set($event)"
-  />
+    <label for="document-title">Judul</label>
+    <input
+        id="document-title"
+        name="title"
+        required
+        [ngModel]="title()"
+        (ngModelChange)="title.set($event)" />
 
-  <label for="document-category">Kategori</label>
-  <input
-    id="document-category"
-    name="category"
-    [ngModel]="category()"
-    (ngModelChange)="category.set($event)"
-  />
+    <label for="document-category">Kategori</label>
+    <input
+        id="document-category"
+        name="category"
+        [ngModel]="category()"
+        (ngModelChange)="category.set($event)" />
 
-  <label for="document-owner">Pemilik</label>
-  <input
-    id="document-owner"
-    name="owner"
-    required
-    [ngModel]="owner()"
-    (ngModelChange)="owner.set($event)"
-  />
+    <label for="document-owner">Pemilik</label>
+    <input
+        id="document-owner"
+        name="owner"
+        required
+        [ngModel]="owner()"
+        (ngModelChange)="owner.set($event)" />
 
-  <label for="document-status">Status</label>
-  <select
-    id="document-status"
-    name="status"
-    [ngModel]="status()"
-    (ngModelChange)="status.set($event)"
-  >
-    <option value="draft">draft</option>
-    <option value="published">published</option>
-  </select>
+    <label for="document-status">Status</label>
+    <select
+        id="document-status"
+        name="status"
+        [ngModel]="status()"
+        (ngModelChange)="status.set($event)">
+        <option value="draft">draft</option>
+        <option value="published">published</option>
+    </select>
 
-  <button type="submit">Simpan</button>
+    <button type="submit">Simpan</button>
 </form>

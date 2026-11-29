@@ -1,2 +1,2 @@
-export * from './models/attendance.entity';
-export * from './viewmodels/attendance.viewmodel';
+export * from "./models/attendance.entity"
+export * from "./viewmodels/attendance.viewmodel"

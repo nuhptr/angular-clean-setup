@@ -1,4 +1,4 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn } from "@angular/common/http"
 
 export const exampleHeaderInterceptor: HttpInterceptorFn = (req, next) =>
-  next(req.clone({ setHeaders: { 'X-Example-Header': 'example' } }));
+    next(req.clone({ setHeaders: { "X-Example-Header": "example" } }))

@@ -1,31 +1,31 @@
 :host {
-  display: block;
-  min-height: 100dvh;
-  font-family: var(--font-sans, system-ui, sans-serif);
+    display: block;
+    min-height: 100dvh;
+    font-family: var(--font-sans, system-ui, sans-serif);
 }
 
 .app-layout {
-  display: grid;
-  grid-template-columns: 4.25rem 1fr;
-  grid-template-rows: auto 1fr;
-  min-height: 100dvh;
-  background: var(--app-bg);
+    display: grid;
+    grid-template-columns: 4.25rem 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+    background: var(--app-bg);
 }
 
 .app-layout app-nav {
-  grid-column: 1;
-  grid-row: 1 / -1;
+    grid-column: 1;
+    grid-row: 1 / -1;
 }
 
 .app-layout__main {
-  grid-column: 2;
-  grid-row: 1 / -1;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  min-inline-size: 0;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-inline-size: 0;
 }
 
 .app-layout__content {
-  min-inline-size: 0;
-  overflow: auto;
+    min-inline-size: 0;
+    overflow: auto;
 }

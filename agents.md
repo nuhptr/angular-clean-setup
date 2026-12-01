@@ -72,7 +72,7 @@ Aturan keras:
 - **Performa:** lazy-load chunk berat, optimasi gambar, hindari re-render. Di Angular:
   `signal`/`computed` + `ChangeDetectionStrategy.OnPush`, **bukan** `useMemo`/`useCallback`.
 - **Error handling:** tampilkan pesan bermakna, log error, degradasi graceful.
-- **Tooling:** TypeScript strict, Prettier, audit dependency (`npm audit`).
+- **Tooling:** TypeScript strict, Prettier, audit dependency (`bun audit`).
 
 ## Conventional Commits v1.0.0
 
